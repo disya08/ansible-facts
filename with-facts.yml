@@ -1,0 +1,9 @@
+﻿---
+- name: Тест скорости со сбором фактов
+  hosts: web1
+  gather_facts: true
+
+  tasks:
+    - name: Печать постоянного сообщения
+      ansible.builtin.debug:
+        msg: "Проверка выполнения со сбором фактов"

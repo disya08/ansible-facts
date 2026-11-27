@@ -1,0 +1,2 @@
+﻿shared_buffers = {{ (ansible_facts['memtotal_mb'] // 4) | int }}MB
+effective_cache_size = {{ (ansible_facts['memtotal_mb'] // 2) | int }}MB

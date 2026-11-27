@@ -1,0 +1,13 @@
+﻿---
+- name: Вывод фактов о сервере
+  hosts: web1
+  gather_facts: true
+
+  tasks:
+    - name: Вывод общего объёма оперативной памяти (MB)
+      ansible.builtin.debug:
+        var: ansible_facts['memtotal_mb']
+
+    - name: Вывод названия дистрибутива
+      ansible.builtin.debug:
+        var: ansible_facts['distribution']

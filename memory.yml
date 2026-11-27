@@ -1,0 +1,22 @@
+﻿---
+- name: Расчёт параметров памяти для PostgreSQL на основе фактов
+  hosts: web1
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Создание каталога конфигурации
+      ansible.builtin.file:
+        path: /etc/postgresql-custom
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Формирование файла pg-memory.conf из шаблона
+      ansible.builtin.template:
+        src: templates/pg-memory.conf.j2
+        dest: /etc/postgresql-custom/pg-memory.conf
+        owner: root
+        group: root
+        mode: "0644"
